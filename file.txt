@@ -1,0 +1,26 @@
+python --version
+
+ollama serve
+
+ollama pull qwen3:4b
+
+ollama run qwen3:4b
+
+python -m venv .venv
+
+source .venv/bin/activate
+
+pip install openai python-dotenv
+
+
+BASE_URL=http://localhost:11434/v1
+API_KEY=ollama
+MODEL=qwen3:4b
+
+
+
+
+
+
+
+
