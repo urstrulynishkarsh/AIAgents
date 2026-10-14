@@ -25,6 +25,11 @@ ollama list
 
 
 
+pip install fastmcp
+pip show fastmcp
+
+
+
 
 
 
