@@ -24,3 +24,16 @@ def record_observation(state, action,observation):
         }
     )
 
+def next_step(state):
+    state["current_step"]+=1
+
+
+def can_continue(state):
+    return(
+        not state["finished"] and state["current_step"]<state["max_steps"]
+    )
+
+
+def finish(state,answer):
+    state["final_answer"]=answer
+    state["finished"]=True
