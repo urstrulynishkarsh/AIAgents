@@ -29,6 +29,9 @@ pip install fastmcp
 pip show fastmcp
 
 
+pip install chromadb
+
+
 
 
 
