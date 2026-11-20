@@ -32,6 +32,10 @@ pip show fastmcp
 pip install chromadb
 
 
+pip install langgraph
+
+
+pip install -U "crewai[ollama]"
 
 
 
