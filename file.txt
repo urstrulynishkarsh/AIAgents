@@ -37,6 +37,8 @@ pip install langgraph
 
 pip install -U "crewai[ollama]"
 
+pip install requests beautifulsoup4
+
 
 
 
