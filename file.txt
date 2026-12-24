@@ -6,6 +6,8 @@ ollama pull qwen3:4b
 
 ollama run qwen3:4b
 
+ollama run qwen4:35b-a3b-bf16
+
 python -m venv .venv
 
 source .venv/bin/activate
@@ -40,6 +42,16 @@ pip install -U "crewai[ollama]"
 pip install requests beautifulsoup4
 
 
+pip install -U langchain langchain-ollama
+pip install -U langchain-mcp-adapters
+
+pip install -U langchain-community langchain-text-splitters faiss-cpu
+
+pip install "fastapi[Standard]" langchain langchain-ollama
+
+fastapi dev main.py
+
+pip install httpx
 
 
 
