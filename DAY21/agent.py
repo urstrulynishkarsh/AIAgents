@@ -1,6 +1,7 @@
 import json
 import logging
 
+from errors import NoFindingsError, report_error
 from llm import chat, MODEL
 from literature import research_literature
 from papers import PaperSearchError
@@ -26,10 +27,6 @@ AVAILABLE_TOOLS = {
     "get_research_notes": get_research_notes,
     "verify_finding": verify_finding
 }
-
-
-class NoFindingsError(Exception):
-    """The web research ended without a verified finding."""
 
 
 def describe_tool(name, description, parameters):
@@ -493,15 +490,15 @@ def run_agent(request, progress_callback=None):
     # 2. Background from the web
     try:
         background = research_background(request, progress_callback, papers)
-    except (SearchError, NoFindingsError):
+    except (SearchError, NoFindingsError) as error:
         # The papers are still useful without the background
         if not literature:
             raise
 
-        logger.exception("background_failed")
         background = (
             "The web research did not finish, "
-            "so this report has only the research papers."
+            "so this report has only the research papers. "
+            + report_error(error, "")
         )
 
     report = "\n\n".join([

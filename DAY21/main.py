@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse,StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException, Request
 from agent import run_agent as run_research_agent
-from tools import SearchError
+from errors import report_error
 from schemas import ChatRequest, ChatResponse
 import httpx
 import asyncio
@@ -218,16 +218,16 @@ async def chat(request: Request, body: ChatRequest):
             detail="Agent request timed out"
         )
 
-    except Exception:
+    except Exception as error:
 
-        logger.exception(
+        logger.error(
             "agent_failed request_id=%s",
             request_id
         )
 
         raise HTTPException(
             status_code=500,
-            detail="Agent execution failed"
+            detail=report_error(error)
         )
 
 @app.get("/research")
@@ -261,18 +261,11 @@ async def research(request:Request, topic:str):
                         run_research_agent, topic, send_event
                     )
                 progress_callback({"type": "result", "report": report})
-            except SearchError:
-                logger.exception("search_failed")
-                progress_callback({
-                    "type": "error",
-                    "message": "Web search is not working, so the research was stopped."
-                })
-            except Exception:
+            except Exception as error:
                 if stopped.is_set():
                     logger.info("research_stopped: the visitor closed the page")
                 else:
-                    logger.exception("research_failed")
-                progress_callback({"type": "error", "message": "Research failed"})
+                    progress_callback({"type": "error", "message": report_error(error)})
             finally:
                 progress_callback(None)  # None means the stream is finished
 
