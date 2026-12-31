@@ -200,8 +200,8 @@ def verify_finding(source,finding,evidence):
         {
             "role":"user",
             "content":(
-                f"Source:\n{source}\n\n",
-                f"Finding:\n{finding}\n\n",
+                f"Source:\n{source}\n\n"
+                f"Finding:\n{finding}\n\n"
                 f"Evidence:\n{evidence}\n\n"
             )
         }

@@ -1,0 +1,568 @@
+/* ---------- Theme ---------- */
+
+:root {
+    color-scheme: light;
+
+    --ink: #14273a;
+    --ink-soft: #47596b;
+    --surface: #ffffff;
+    --line: #d5dfe6;
+    --accent: #0f6c7d;
+    --accent-gradient: linear-gradient(100deg, #0f6c7d, #2b57c9);
+    --page-gradient: linear-gradient(165deg, #d3efee 0%, #e6f0fb 36%, #fdf1e3 72%, #fcdccd 100%);
+
+    --success: #1c6b45;
+    --success-bg: #e5f5ec;
+    --error: #a32a22;
+    --error-bg: #fdebe8;
+
+    --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "P052", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --radius: 16px;
+    --card-padding: 1.625rem;
+    --shadow: 0 1px 2px rgba(20, 39, 58, 0.06), 0 14px 36px rgba(20, 39, 58, 0.09);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Keeps hidden panels hidden, whatever display value they have below */
+[hidden] {
+    display: none !important;
+}
+
+/* Shows only when the page is pulled past its edges */
+html {
+    background: #e6f0fb;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Fixed layer, so the gradient stays put while a long report scrolls */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--page-gradient);
+}
+
+.page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 9vh, 6rem) 1.25rem 4rem;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+    margin-bottom: 2rem;
+}
+
+h1,
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.tagline {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.1875rem;
+}
+
+/* ---------- Topic form ---------- */
+
+.composer {
+    padding: calc(var(--card-padding) - 2px);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* The card's edge picks up the accent gradient while you type */
+.composer:focus-within {
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--accent-gradient) border-box;
+}
+
+.composer label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+#topic {
+    display: block;
+    width: 100%;
+    min-height: 7.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid #7e909f;
+    border-radius: 10px;
+    background: #f8fbfc;
+    color: inherit;
+    font: inherit;
+    font-size: 1.0625rem;
+    resize: vertical;
+}
+
+#topic::placeholder {
+    color: #5d6f7f;
+    opacity: 1;
+}
+
+#topic:focus {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+    background: var(--surface);
+}
+
+.composer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.topic-error:not(:empty) {
+    margin: 0.625rem 0 0;
+    color: var(--error);
+    font-weight: 500;
+}
+
+.topic-error:empty {
+    display: none;
+}
+
+.hint {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+}
+
+#researchButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.625rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent-gradient);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+#researchButton:hover:not(:disabled) {
+    filter: brightness(0.9);
+    box-shadow: 0 6px 16px rgba(43, 87, 201, 0.28);
+}
+
+#researchButton:active:not(:disabled) {
+    filter: brightness(0.82);
+    box-shadow: none;
+}
+
+#researchButton:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+#researchButton:disabled {
+    background: #d9e1e7;
+    color: #526372;
+    cursor: not-allowed;
+}
+
+/* ---------- Icons ---------- */
+
+.icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Stage cards ---------- */
+
+.stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.875rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--surface);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.stage-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.stage-name,
+.stage-detail {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.stage-name {
+    font-weight: 600;
+}
+
+.stage-detail {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+}
+
+/* ---------- Activity panel ---------- */
+
+.activity-panel {
+    margin-top: 1.25rem;
+    padding: var(--card-padding);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.eyebrow {
+    margin: 0 0 0.375rem;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+#activityTitle {
+    margin: 0;
+    font-size: 1.625rem;
+    line-height: 1.25;
+}
+
+/* The number of steps is not known in advance, so the bar slides instead of filling up */
+.progress {
+    position: relative;
+    height: 5px;
+    margin: 1rem 0;
+    border-radius: 5px;
+    background: #e0eaef;
+    overflow: hidden;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent-gradient);
+}
+
+.activity-panel[data-state="loading"] .progress::before {
+    right: 60%;
+    animation: slide 1.8s ease-in-out infinite alternate;
+}
+
+.activity-panel[data-state="success"] .progress::before {
+    background: var(--success);
+}
+
+.activity-panel[data-state="error"] .progress::before {
+    background: var(--error);
+}
+
+@keyframes slide {
+    to {
+        transform: translateX(150%);
+    }
+}
+
+#status {
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+}
+
+.activity-panel[data-state="success"] #status {
+    color: var(--success);
+    font-weight: 500;
+}
+
+.activity-panel[data-state="error"] #status {
+    color: var(--error);
+    font-weight: 500;
+}
+
+/* ---------- Activity list ---------- */
+
+.activity-list:not(:empty) {
+    max-height: 18rem;
+    margin-top: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.activity-list > div {
+    position: relative;
+    padding: 0.375rem 0 0.375rem 2rem;
+    font-weight: 500;
+}
+
+/* Finished lines get a tick */
+.activity-list > div::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    left: 0.5rem;
+    width: 0.4rem;
+    height: 0.75rem;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* The newest line gets a dot while it is still running, or if the research stopped there */
+.activity-panel:not([data-state="success"]) .activity-list > div:last-child::before {
+    top: 0.9rem;
+    left: 0.45rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: none;
+}
+
+.activity-panel[data-state="error"] .activity-list > div:last-child::before {
+    background: var(--error);
+}
+
+/* ---------- Report ---------- */
+
+.report {
+    margin-top: 1.25rem;
+    padding: var(--card-padding);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+#result {
+    max-width: 68ch;
+    overflow-wrap: anywhere;
+}
+
+#result > :first-child {
+    margin-top: 0;
+}
+
+#result > :last-child {
+    margin-bottom: 0;
+}
+
+#result h1,
+#result h2,
+#result h3,
+#result h4 {
+    margin: 2rem 0 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+#result h1 {
+    font-size: 1.75rem;
+}
+
+#result h2 {
+    font-size: 1.4375rem;
+}
+
+#result h3,
+#result h4 {
+    font-size: 1.1875rem;
+}
+
+#result p,
+#result ul,
+#result ol,
+#result blockquote,
+#result pre,
+#result table {
+    margin: 0 0 1.125rem;
+}
+
+#result ul,
+#result ol {
+    padding-left: 1.5rem;
+}
+
+#result li + li {
+    margin-top: 0.375rem;
+}
+
+#result li::marker {
+    color: var(--accent);
+}
+
+#result a {
+    color: var(--accent);
+    text-underline-offset: 0.18em;
+}
+
+#result blockquote {
+    padding: 0.875rem 1.125rem;
+    border-radius: 10px;
+    background: #eef6f7;
+}
+
+#result blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+#result code {
+    padding: 0.125rem 0.375rem;
+    border-radius: 5px;
+    background: #edf3f6;
+    font-family: var(--font-code);
+    font-size: 0.9em;
+}
+
+#result pre {
+    padding: 1rem 1.125rem;
+    border-radius: 10px;
+    background: #edf3f6;
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+
+#result pre code {
+    padding: 0;
+    background: none;
+}
+
+#result table {
+    display: block;
+    max-width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+
+#result th,
+#result td {
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+#result th {
+    font-weight: 600;
+}
+
+#result img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Footer ---------- */
+
+.page-footer {
+    margin-top: 2.5rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+/* ---------- Small screens and motion ---------- */
+
+@media (max-width: 900px) {
+    .stages {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    :root {
+        --card-padding: 1.25rem;
+    }
+
+    #researchButton {
+        width: 100%;
+    }
+
+    .stage {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #researchButton {
+        transition: none;
+    }
+
+    .activity-panel[data-state="loading"] .progress::before {
+        right: 0;
+        animation: none;
+    }
+}

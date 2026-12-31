@@ -55,3 +55,16 @@ pip install httpx
 
 
 
+docker build -t ai-agent-api .
+
+docker run --rm -p 8000:8000 --env-file DAY20/ .env ai-agent-api
+
+
+docker compose up
+
+pip install tenacity
+
+
+pip install uuid6
+
+uvicorn main:app --reload

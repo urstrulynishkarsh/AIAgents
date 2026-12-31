@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter a topic and get a written research report from an AI agent.">
+    <title>Research AI Agent</title>
+    <!-- main.py serves this folder under /static -->
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/static/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/static/favicon.png">
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+    <main class="page">
+        <header class="intro">
+            <h1><span class="accent">Research</span> AI Agent</h1>
+            <p class="tagline">Enter a topic and let your Research AI Agent plan, investigate, verify, and synthesize findings.</p>
+        </header>
+
+        <section class="composer" aria-label="New research">
+            <label for="topic">Research topic</label>
+            <textarea id="topic" name="topic" rows="5" maxlength="2000" placeholder="Enter a research topic..." aria-describedby="topicError"></textarea>
+            <p id="topicError" class="topic-error" role="alert"></p>
+            <div class="composer-footer">
+                <p id="topicCount" class="hint">0 characters</p>
+                <button type="button" id="researchButton">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="currentColor" stroke="none"/></svg>
+                    <span id="buttonLabel">Start Research</span>
+                </button>
+            </div>
+        </section>
+
+        <ol class="stages" aria-label="How the research works">
+            <li class="stage">
+                <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 8-8 8-8-8z"/></svg></span>
+                <div>
+                    <p class="stage-name">Planning</p>
+                    <p class="stage-detail">Structured research</p>
+                </div>
+            </li>
+            <li class="stage">
+                <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+                <div>
+                    <p class="stage-name">Research</p>
+                    <p class="stage-detail">Information gathering</p>
+                </div>
+            </li>
+            <li class="stage">
+                <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+                <div>
+                    <p class="stage-name">Verification</p>
+                    <p class="stage-detail">Evidence checking</p>
+                </div>
+            </li>
+            <li class="stage">
+                <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h14M5 18h9"/></svg></span>
+                <div>
+                    <p class="stage-name">Synthesis</p>
+                    <p class="stage-detail">Final report</p>
+                </div>
+            </li>
+        </ol>
+
+        <!-- Hidden until research starts. app.js sets data-state to "loading", "success" or "error" -->
+        <section id="activityPanel" class="activity-panel" aria-labelledby="activityTitle" hidden>
+            <p class="eyebrow">Research activity</p>
+            <h2 id="activityTitle">Working on your research</h2>
+            <div class="progress" aria-hidden="true"></div>
+            <div id="status" role="status"></div>
+
+            <!-- app.js adds one line here for each progress update -->
+            <div id="activity" class="activity-list"></div>
+        </section>
+
+        <!-- Hidden until the report is ready -->
+        <section id="reportPanel" class="report" aria-labelledby="reportHeading" hidden>
+            <h2 id="reportHeading" class="eyebrow">Report</h2>
+            <div id="result"></div>
+        </section>
+
+        <footer class="page-footer">Built with a real AI Research Agent</footer>
+    </main>
+    <!-- marked turns the Markdown report into HTML; DOMPurify removes anything unsafe from it -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"></script>
+    <script src="/static/app.js?v=6"></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 from langchain.agents import create_agent
 from model import model
+from mcp_tools import client
+from final_agent import search_knowledge
 
-agent=create_agent(model=model,tools=[])
+
+async def create_agent_instance():
+    mcp_tools=await client.get_tools()
+    tools=mcp_tools+[search_knowledge]
+    return create_agent(model=model,tools=tools)
+
+# agent=create_agent(model=model,tools=[])
 
