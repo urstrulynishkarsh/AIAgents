@@ -94,6 +94,13 @@ button.addEventListener("click", async () => {
 
         // The report is Markdown built from web pages, so clean the HTML before showing it
         result.innerHTML = DOMPurify.sanitize(marked.parse(report));
+
+        // Open papers in a new tab, or the visitor loses the report
+        for (const link of result.querySelectorAll("a[href]")) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
         reportPanel.hidden = false;
         showStatus("success", "Your report is ready below.");
     } catch (error) {
@@ -121,7 +128,7 @@ async function startResearch(topic) {
                 source.close();
                 reject(new Error(event.message));
             } else {
-                // "plan", "step", "tool" and "tool_complete" are progress updates
+                // "papers", "gap", "plan", "step", "tool" and "tool_complete" are progress updates
                 showStatus("loading", event.message);
                 addActivity(event.message);
             }

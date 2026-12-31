@@ -1,6 +1,9 @@
 import json
+import logging
 
 from llm import chat, MODEL
+from literature import research_literature
+from papers import PaperSearchError
 
 from tools import (
     SearchError,
@@ -13,6 +16,8 @@ from tools import (
     research_notes
 )
 
+logger = logging.getLogger("ai-agent")
+
 
 AVAILABLE_TOOLS = {
     "search_web": search_web,
@@ -21,6 +26,10 @@ AVAILABLE_TOOLS = {
     "get_research_notes": get_research_notes,
     "verify_finding": verify_finding
 }
+
+
+class NoFindingsError(Exception):
+    """The web research ended without a verified finding."""
 
 
 def describe_tool(name, description, parameters):
@@ -150,7 +159,8 @@ def generate_report(
 def research_agent(
     user_request,
     max_steps=100,
-    progress_callback=None
+    progress_callback=None,
+    papers=()
 ):
     def emit(message):
         if progress_callback:
@@ -212,6 +222,7 @@ def research_agent(
             "content": (
                 f"Research request:\n{user_request}\n\n"
                 f"Research plan:\n{plan}"
+                f"{list_papers(papers)}"
             )
         }
     ]
@@ -416,12 +427,28 @@ def create_research_plan(
 
 
 
-def run_agent(request, progress_callback=None):
-    research_notes.set([])
+def list_papers(papers):
+    """Tell the agent which papers were already found, so it can read them."""
+    if not papers:
+        return ""
+
+    lines = "\n".join(
+        f"- {paper['title']}: {paper['url']}" for paper in papers
+    )
+
+    return (
+        "\n\nThese research papers were already found. "
+        "Prefer them as sources when they fit:\n" + lines
+    )
+
+
+def research_background(request, progress_callback, papers):
+    """Research the web and return a report made from verified findings."""
     research_agent(
         request,
         max_steps=100,
-        progress_callback=progress_callback
+        progress_callback=progress_callback,
+        papers=papers
     )
 
     verified_notes = (
@@ -433,17 +460,58 @@ def run_agent(request, progress_callback=None):
             "\nNo verified research findings "
             "were collected."
         )
-        raise Exception("No verified research findings were collected.")
+        raise NoFindingsError("No verified research findings were collected.")
 
     print(
         "\nVerified findings:",
         len(verified_notes)
     )
 
-    report = generate_report(
+    return generate_report(
         user_request=request,
         verified_notes=verified_notes
     )
+
+
+def run_agent(request, progress_callback=None):
+    research_notes.set([])
+
+    def emit(event):
+        if progress_callback:
+            progress_callback(event)
+
+    # 1. Research gaps, surveys and latest papers
+    try:
+        literature, papers = research_literature(request, emit)
+    except PaperSearchError:
+        logger.exception("paper_search_failed")
+        literature, papers = "", []
+
+    if not literature:
+        emit({"type": "papers", "message": "No research papers found"})
+
+    # 2. Background from the web
+    try:
+        background = research_background(request, progress_callback, papers)
+    except (SearchError, NoFindingsError):
+        # The papers are still useful without the background
+        if not literature:
+            raise
+
+        logger.exception("background_failed")
+        background = (
+            "The web research did not finish, "
+            "so this report has only the research papers."
+        )
+
+    report = "\n\n".join([
+        literature or (
+            "*No research papers were found for this topic. "
+            "Try a shorter or more common name for it.*"
+        ),
+        "# Background",
+        background
+    ])
 
     print("\n")
     print("=" * 60)

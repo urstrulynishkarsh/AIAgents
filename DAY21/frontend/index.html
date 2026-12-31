@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Enter a topic and get a written research report from an AI agent.">
+    <meta name="description" content="Enter a topic and get research gaps, surveys and the latest papers from an AI agent.">
     <title>Research AI Agent</title>
     <!-- main.py serves this folder under /static -->
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
     <main class="page">
         <header class="intro">
             <h1><span class="accent">Research</span> AI Agent</h1>
-            <p class="tagline">Enter a topic and let your Research AI Agent plan, investigate, verify, and synthesize findings.</p>
+            <p class="tagline">Enter a topic and get its open research gaps, the surveys to read first, and the latest papers.</p>
         </header>
 
         <section class="composer" aria-label="New research">
@@ -43,7 +43,7 @@
                 <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
                 <div>
                     <p class="stage-name">Research</p>
-                    <p class="stage-detail">Information gathering</p>
+                    <p class="stage-detail">Papers and web pages</p>
                 </div>
             </li>
             <li class="stage">
@@ -57,7 +57,7 @@
                 <span class="stage-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h14M5 18h9"/></svg></span>
                 <div>
                     <p class="stage-name">Synthesis</p>
-                    <p class="stage-detail">Final report</p>
+                    <p class="stage-detail">Gaps, papers and report</p>
                 </div>
             </li>
         </ol>
@@ -84,6 +84,6 @@
     <!-- marked turns the Markdown report into HTML; DOMPurify removes anything unsafe from it -->
     <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"></script>
-    <script src="/static/app.js?v=6"></script>
+    <script src="/static/app.js?v=7"></script>
 </body>
 </html>
