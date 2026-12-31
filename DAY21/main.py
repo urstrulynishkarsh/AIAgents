@@ -3,15 +3,12 @@ import json
 from fastapi import FastAPI
 from fastapi.responses import FileResponse,StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi import FastAPI, HTTPException, Request
 from agent import run_agent as run_research_agent
-from llm import get_setting
 from tools import SearchError
 from schemas import ChatRequest, ChatResponse
 import httpx
 import asyncio
-import secrets
 import threading
 import time
 import uuid
@@ -120,31 +117,10 @@ async def lifespan(app:FastAPI):
     yield
     print("Shutting down Research AI application")
 
-# --------------------------------
-# 5. Password
-# --------------------------------
-
-APP_PASSWORD = get_setting("APP_PASSWORD")
-
-
-def check_password(login: HTTPBasicCredentials = Depends(HTTPBasic())):
-    """Ask for the password on every page. Any username works."""
-
-    if not secrets.compare_digest(
-        login.password.encode(), APP_PASSWORD.encode()
-    ):
-        raise HTTPException(
-            status_code=401,
-            detail="Wrong password",
-            headers={"WWW-Authenticate": "Basic"}
-        )
-
-
 app = FastAPI(
     title="Research AI Agent",
     version="1.0.0",
-    lifespan=lifespan,
-    dependencies=[Depends(check_password)]
+    lifespan=lifespan
 )
 
 # --------------------------------
